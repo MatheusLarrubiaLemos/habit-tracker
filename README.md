@@ -14,17 +14,23 @@ App de rotina e registro de hábitos: site (funciona em qualquer celular, inclus
    Deixe a janela aberta enquanto usa o app.
 
 ## Como instalar no Android
-O PC e o celular precisam estar no **mesmo Wi-Fi**. Para usar fora de casa, veja abaixo.
+O app funciona **sozinho, sem PC e sem conta**: os dados ficam salvos no celular. O servidor do PC é opcional (para sincronizar com outros aparelhos).
 
-**Jeito 1: baixar pronto do GitHub (não precisa compilar nada)**
-1. No GitHub do projeto, abra a aba **Actions** → **Android (APK)** → o build mais recente com ✓ verde.
-2. Lá embaixo, em **Artifacts**, baixe **HabitTracker-apk**. Vem um `.zip` com o `HabitTracker-X.Y.Z.apk` dentro.
-3. Mande o `.apk` para o celular e toque nele. No Galaxy, permita **instalar apps desconhecidos** para o app que abriu o arquivo (Meus Arquivos, Chrome…).
-4. No app, abra **⋮ › Conta e servidor**, digite o endereço "No celular" e crie a conta ou entre.
+**Jeito 1: link direto (o mais fácil)**
+1. No celular, abra: **https://github.com/MatheusLarrubiaLemos/habit-tracker/releases/latest/download/HabitTracker.apk**
+   (ou, no GitHub do projeto, **Releases** → a mais nova → **HabitTracker.apk**).
+2. Abra o arquivo baixado. Se pedir, permita **instalar apps desconhecidos** para o Chrome (ou Meus Arquivos, no Galaxy).
+3. Toque em **Instalar**. Se o Play Protect avisar, toque em **Mais detalhes › Instalar mesmo assim** (o app não está na Play Store, por isso o aviso).
+
+O link é sempre da versão mais nova. Ela é publicada sozinha a cada mudança na `main`; para publicar na hora: **Actions › Android (APK) › Run workflow**.
 
 **Jeito 2: gerar no PC.** Dê dois cliques em **`gerar-apk.bat`**. Ele cria `HabitTracker.apk` na Área de Trabalho (precisa do Android Studio instalado).
 
 As versões novas instalam **por cima** da antiga, sem perder os dados.
+
+**Backup no app:** **⋮ › Exportar backup** salva em **Documentos › HabitTracker** e oferece **Enviar** (Drive, WhatsApp…). Para restaurar, **⋮ › Importar backup**.
+
+**Sincronizar com o servidor do PC (opcional):** o PC e o celular precisam estar no **mesmo Wi-Fi** (para usar fora de casa, veja abaixo). No app, abra **⋮ › Conta e servidor**, digite o endereço "No celular" e crie a conta ou entre.
 
 > ⚠️ **Vindo da versão 1.6 ou anterior:** o app mudou de identidade (`com.matheuslemos.habittracker`), então o Android vê como outro app. No app antigo, entre na conta e sincronize; depois desinstale e instale o novo. Os dados do servidor voltam no login.
 

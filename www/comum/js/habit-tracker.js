@@ -4,7 +4,7 @@
 const MONTHS = ['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
 const WEEKDAYS = ['D','S','T','Q','Q','S','S'];
 const STORAGE_KEY = 'habitTrackerData_v1';
-const APP_VERSION = '1.8.0';
+const APP_VERSION = '1.9.0';
 const VIEWS = ['home', 'habits', 'routines', 'manage'];
 // 'routines' é o nome interno da tela Agenda (rotinas + compromissos); mantido para não perder a tela salva
 const VIEW_TITLES = { home: 'Início', habits: 'Hábitos', routines: 'Agenda', manage: 'Configurar' };
@@ -508,10 +508,11 @@ function deleteHabit() {
 // ============================================================
 function exportData() {
   const data = JSON.stringify(state, null, 2);
+  const stamp = `${TODAY.y}-${String(TODAY.m + 1).padStart(2, '0')}-${String(TODAY.d).padStart(2, '0')}`;
+  if (isNativeApp) return exportNative(data, stamp);
   const blob = new Blob([data], { type: 'application/json' });
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
-  const stamp = `${TODAY.y}-${String(TODAY.m + 1).padStart(2, '0')}-${String(TODAY.d).padStart(2, '0')}`;
   a.href = url;
   a.download = `habit-tracker-backup-${stamp}.json`;
   document.body.appendChild(a);
@@ -519,6 +520,40 @@ function exportData() {
   a.remove();
   URL.revokeObjectURL(url);
   toast('Backup exportado');
+}
+
+/**
+ * Backup no app Android. Dentro do app o <a download> não baixa nada, então:
+ *  1. grava em Documentos › HabitTracker (Android 13 ou mais novo, sem pedir permissão)
+ *     e o aviso oferece "Enviar" (Drive, WhatsApp, e-mail…);
+ *  2. se não der para gravar lá (Android mais antigo), abre direto a janela de compartilhar.
+ */
+async function exportNative(data, stamp) {
+  const { Filesystem, Share } = window.Capacitor?.Plugins || {};
+  if (!Filesystem || !Share) return toast('Não foi possível exportar o backup');
+  const now = new Date();
+  const name = `habit-tracker-backup-${stamp}-${String(now.getHours()).padStart(2, '0')}${String(now.getMinutes()).padStart(2, '0')}.json`;
+  const withTimeout = (p) => Promise.race([p, new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), 8000))]);
+  const share = async (uri) => {
+    try {
+      await Share.share({ title: 'Backup do Habit Tracker', files: [uri], dialogTitle: 'Salvar ou enviar o backup' });
+    } catch (e) {
+      if (!/cancel/i.test(e?.message || '')) toast('Não foi possível abrir o compartilhamento');
+    }
+  };
+  try {
+    const { uri } = await withTimeout(Filesystem.writeFile({
+      path: `HabitTracker/${name}`, data, directory: 'DOCUMENTS', encoding: 'utf8', recursive: true
+    }));
+    toast('Backup salvo em Documentos › HabitTracker', { label: 'Enviar', run: () => share(uri) });
+  } catch {
+    try {
+      const { uri } = await Filesystem.writeFile({ path: name, data, directory: 'CACHE', encoding: 'utf8' });
+      await share(uri);
+    } catch {
+      toast('Não foi possível exportar o backup');
+    }
+  }
 }
 
 function importData(file) {
@@ -831,8 +866,10 @@ function openAccount() {
   $('accountMsg').textContent = '';
   if (isSite && !isIn) accountMsg('Neste site, seus dados ficam salvos neste navegador e não precisam de conta. ' +
     'A sincronização só funciona com um servidor em https (o servidor do PC, em http, é bloqueado pelo navegador).');
+  if (isNativeApp && !isIn) accountMsg('O app funciona sem conta: seus dados ficam salvos neste celular. ' +
+    'O servidor do PC é opcional e serve para sincronizar com outros aparelhos.', true);
   $('accountModal').hidden = false;
-  if (!isIn) setTimeout(() => (sync.server ? $('emailInput') : $('serverInput')).focus(), 50);
+  if (!isIn && !isNativeApp) setTimeout(() => (sync.server ? $('emailInput') : $('serverInput')).focus(), 50);
 }
 const closeAccount = () => { $('accountModal').hidden = true; };
 
@@ -1026,6 +1063,7 @@ document.addEventListener('DOMContentLoaded', function init() {
   render();
   setSyncStatus(loggedIn() ? 'syncing' : 'local');
   setupSite();
+  setupNativeApp();
   requestAnimationFrame(state.view === 'habits' ? scrollToToday : state.view === 'routines' ? scrollWeekToToday : () => {});
   if (loggedIn()) syncNow();
 });
@@ -1039,4 +1077,26 @@ function setupSite() {
   navigator.serviceWorker?.register(new URL('../sw.js', location.href).href).catch(() => {});
   // Pede ao navegador para não apagar os dados sozinho quando faltar espaço
   navigator.storage?.persist?.().catch(() => {});
+}
+
+// ============================================================
+// APP ANDROID: botão "voltar" do celular
+// Sem isto, o "voltar" fecha o app de qualquer tela. Agora ele:
+//   1. fecha o menu ⋮ ou a janela aberta (uma por vez);
+//   2. fora da Início, volta para a Início;
+//   3. na Início, minimiza o app (os dados ficam salvos).
+// ============================================================
+function setupNativeApp() {
+  const App = isNativeApp && window.Capacitor?.Plugins?.App;
+  if (!App) return;
+  App.addListener('backButton', () => {
+    const panel = $('optionsPanel');
+    if (panel.classList.contains('visible')) return panel.classList.remove('visible');
+    if (document.querySelector('.modal-backdrop:not([hidden])')) {
+      // Usa o mesmo caminho da tecla Esc, que já sabe fechar cada janela
+      return document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+    }
+    if (state.view !== 'home') return goHome();
+    App.minimizeApp().catch(() => App.exitApp());
+  });
 }
