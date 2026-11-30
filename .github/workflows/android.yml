@@ -1,5 +1,8 @@
-# Gera o APK de teste (debug) do Android.
-# Para baixar: aba "Actions" do GitHub → "Android (APK)" → último build verde → "Artifacts" → HabitTracker-apk.
+# Gera o APK do Android e publica para baixar.
+#  - Na main (ou rodando à mão em "Run workflow"): cria a Release "vX.Y.Z" com o APK.
+#    Link fixo, sempre da versão mais nova (abre direto no celular, sem login):
+#    https://github.com/MatheusLarrubiaLemos/habit-tracker/releases/latest/download/HabitTracker.apk
+#  - Em PRs: só compila e deixa o APK em "Artifacts" (para testar antes de juntar na main).
 name: Android (APK)
 
 on:
@@ -11,6 +14,9 @@ on:
 concurrency:
   group: android-${{ github.ref }}
   cancel-in-progress: true
+
+permissions:
+  contents: write   # para criar a Release com o APK
 
 jobs:
   apk:
@@ -54,3 +60,31 @@ jobs:
           name: HabitTracker-apk
           path: HabitTracker-*.apk
           retention-days: 30
+
+      - name: Publicar na Release (link para baixar no celular)
+        if: github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSAO: ${{ steps.nome.outputs.versao }}
+        run: |
+          TAG="v$VERSAO"
+          cp "HabitTracker-$VERSAO.apk" HabitTracker.apk
+          # Notas: o trecho desta versão no CHANGELOG.md + como instalar
+          {
+            echo "## 📲 Como instalar no Android"
+            echo "1. No celular, toque em **HabitTracker.apk** (logo abaixo, em *Assets*) para baixar."
+            echo "2. Abra o arquivo baixado. Se pedir, permita **instalar apps desconhecidos** para o Chrome (ou Meus Arquivos)."
+            echo "3. Toque em **Instalar**. Versões novas instalam por cima, sem perder os dados."
+            echo
+            echo "Link fixo da versão mais nova: https://github.com/${GITHUB_REPOSITORY}/releases/latest/download/HabitTracker.apk"
+            echo
+            awk -v v="## $TAG " 'index($0, v) == 1 { on = 1 } on && /^---/ { exit } on { print }' CHANGELOG.md
+          } > notas.md
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" HabitTracker.apk "HabitTracker-$VERSAO.apk" --clobber
+            gh release edit "$TAG" --notes-file notas.md --latest
+          else
+            gh release create "$TAG" HabitTracker.apk "HabitTracker-$VERSAO.apk" \
+              --target "$GITHUB_SHA" --title "Habit Tracker $VERSAO" --notes-file notas.md --latest
+          fi
+          echo "### 📲 APK publicado: https://github.com/${GITHUB_REPOSITORY}/releases/latest/download/HabitTracker.apk" >> "$GITHUB_STEP_SUMMARY"

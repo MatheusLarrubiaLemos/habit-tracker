@@ -6,6 +6,29 @@
 >
 > Cada item das notas vem marcado como 🟣 GRANDE ou 🔹 PEQUENA.
 
+## v1.9.0 — 30/11/2026 · "APK para baixar" (🟣 GRANDE)
+
+### ✨ Novidades
+- 🟣 **GRANDE — APK com link direto para baixar no celular:** o build do GitHub (`android.yml`) agora publica uma **Release** `vX.Y.Z` com o `HabitTracker.apk`. É só abrir o link no celular, sem login e sem `.zip`:
+  `https://github.com/MatheusLarrubiaLemos/habit-tracker/releases/latest/download/HabitTracker.apk`
+  - Publica a cada mudança na `main` ou rodando à mão (**Actions › Android (APK) › Run workflow**). Em PRs, o APK continua só em *Artifacts*.
+- 🟣 **GRANDE — Exportar backup funciona no app Android:** antes, dentro do app, o botão não baixava nada. Agora o backup é salvo em **Documentos › HabitTracker**, e o aviso tem o botão **Enviar** (Drive, WhatsApp, e-mail…). Em Android 12 ou mais antigo, abre direto a janela de compartilhar.
+- 🟣 **GRANDE — Botão "voltar" do celular:** antes ele fechava o app de qualquer tela. Agora fecha o menu ⋮ ou a janela aberta, depois volta para a **Início** e, na Início, minimiza o app.
+
+### 🔄 Mudanças
+- 🔹 **PEQUENA — "Conta e servidor" no app:** explica que o app funciona sem conta (dados salvos no celular) e que o servidor do PC é opcional. O teclado não abre mais sozinho ao abrir a janela.
+
+### 🧱 Estrutura do código
+- 🔹 **PEQUENA — Plugins novos do Capacitor:** `@capacitor/app` (botão voltar), `@capacitor/filesystem` (gravar o backup) e `@capacitor/share` (enviar o backup).
+
+### 📖 README
+- 🔹 **PEQUENA — "Como instalar no Android":** o jeito 1 passa a ser o link direto da Release.
+
+### 📱 Android
+- 🔹 **PEQUENA — Versão do APK:** `1.9.0` (versionCode 10).
+
+---
+
 ## v1.8.0 — 16/11/2026 · "Site para qualquer celular" (🟣 GRANDE)
 
 ### ✨ Novidades
