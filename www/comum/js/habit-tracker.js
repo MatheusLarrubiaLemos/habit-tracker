@@ -4,14 +4,26 @@
 const MONTHS = ['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
 const WEEKDAYS = ['D','S','T','Q','Q','S','S'];
 const STORAGE_KEY = 'habitTrackerData_v1';
-const APP_VERSION = '1.9.0';
+const APP_VERSION = '1.9.1';
 const VIEWS = ['home', 'habits', 'routines', 'manage'];
 // 'routines' é o nome interno da tela Agenda (rotinas + compromissos); mantido para não perder a tela salva
 const VIEW_TITLES = { home: 'Início', habits: 'Hábitos', routines: 'Agenda', manage: 'Configurar' };
 const PALETTE = ['#10b981','#06b6d4','#3b82f6','#6366f1','#a855f7','#ec4899','#f43f5e','#f59e0b'];
 
 const today = new Date();
+// "Hoje". Não é fixo: refreshToday() atualiza quando vira o dia com o app aberto
 const TODAY = { y: today.getFullYear(), m: today.getMonth(), d: today.getDate() };
+
+/** Atualiza TODAY se o dia mudou (app aberto de um dia para o outro). Retorna true se mudou. */
+function refreshToday() {
+  const n = new Date();
+  if (n.getFullYear() === TODAY.y && n.getMonth() === TODAY.m && n.getDate() === TODAY.d) return false;
+  // Se estava olhando o mês de "hoje", acompanha o novo mês
+  const onCurrentMonth = state.year === TODAY.y && state.activeMonth === TODAY.m;
+  TODAY.y = n.getFullYear(); TODAY.m = n.getMonth(); TODAY.d = n.getDate();
+  if (onCurrentMonth) { state.year = TODAY.y; state.activeMonth = TODAY.m; }
+  return true;
+}
 
 // Estado global (o formato é compatível com a versão anterior)
 let state = {
@@ -1037,8 +1049,17 @@ function bindEvents() {
   $('syncNowBtn').onclick = () => { syncNow(); closeAccount(); };
   $('logoutBtn').onclick = logout;
   window.addEventListener('online', () => scheduleSync(100));
-  document.addEventListener('visibilitychange', () => { if (!document.hidden) scheduleSync(100); });
-  setInterval(() => { if (!document.hidden) syncNow(); }, 60000);
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) return;
+    if (refreshToday()) render();   // voltou ao app num dia novo: mostra o dia certo
+    scheduleSync(100);
+  });
+  window.addEventListener('focus', () => { if (refreshToday()) render(); });
+  setInterval(() => {
+    if (document.hidden) return;
+    if (refreshToday()) render();   // virou meia-noite com o app na tela
+    syncNow();
+  }, 60000);
 
   // Atalhos de teclado (PC)
   document.addEventListener('keydown', (e) => {

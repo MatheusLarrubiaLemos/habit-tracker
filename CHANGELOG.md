@@ -6,6 +6,16 @@
 >
 > Cada item das notas vem marcado como 🟣 GRANDE ou 🔹 PEQUENA.
 
+## v1.9.1 — 08/12/2026 · "Dia certo ao voltar pro app" (🔹 PEQUENA)
+
+### 🐛 Correções
+- 🔹 **PEQUENA — O app ficava preso no dia anterior:** se o app ficasse aberto (ou minimizado) de um dia para o outro, a Início continuava mostrando o dia de ontem (ex.: "Segunda, 7 de dezembro" numa terça), e marcar um hábito marcava o dia errado. Agora o "hoje" é atualizado ao voltar para o app e a cada minuto, então a tela vira sozinha à meia-noite. Se você estava vendo o mês atual, a grade também acompanha a virada do mês.
+
+### 📱 Android
+- 🔹 **PEQUENA — Versão do APK:** `1.9.1` (versionCode 11).
+
+---
+
 ## v1.9.0 — 30/11/2026 · "APK para baixar" (🟣 GRANDE)
 
 ### ✨ Novidades
