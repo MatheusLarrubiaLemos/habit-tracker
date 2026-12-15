@@ -1,5 +1,7 @@
 # Gera o APK do Android e publica para baixar.
-#  - Na main (ou rodando à mão em "Run workflow"): cria a Release "vX.Y.Z" com o APK.
+#  - Na main: só cria a Release "vX.Y.Z" com o APK quando a versão do package.json é NOVA (ainda sem Release).
+#    Mudança juntada sem subir a versão fica guardada para a próxima versão (veja /lancar-versao).
+#  - Rodando à mão em "Run workflow": refaz o APK da versão atual (substitui o da Release).
 #    Link fixo, sempre da versão mais nova (abre direto no celular, sem login):
 #    https://github.com/MatheusLarrubiaLemos/habit-tracker/releases/latest/download/HabitTracker.apk
 #  - Em PRs: só compila e deixa o APK em "Artifacts" (para testar antes de juntar na main).
@@ -81,6 +83,11 @@ jobs:
             awk -v v="## $TAG " 'index($0, v) == 1 { on = 1 } on && /^---/ { exit } on { print }' CHANGELOG.md
           } > notas.md
           if gh release view "$TAG" >/dev/null 2>&1; then
+            if [ "${{ github.event_name }}" != "workflow_dispatch" ]; then
+              echo "A versão $VERSAO já tem Release: nada a publicar (a mudança fica para a próxima versão)."
+              echo "### ⏸ v$VERSAO já publicada: esta mudança sai na próxima versão." >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
             gh release upload "$TAG" HabitTracker.apk "HabitTracker-$VERSAO.apk" --clobber
             gh release edit "$TAG" --notes-file notas.md --latest
           else

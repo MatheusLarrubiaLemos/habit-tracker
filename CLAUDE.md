@@ -3,11 +3,15 @@
 Leia o `README.md` e o `CHANGELOG.md` antes de mexer no projeto.
 
 ## CHANGELOG e versão
-- **Sempre** atualize o `CHANGELOG.md` com **todas** as mudanças, no topo, seguindo o formato das versões anteriores.
+- **Mudança do dia a dia NÃO sobe a versão.** Anote no `CHANGELOG.md`, na seção `## Próxima versão — em andamento`
+  (no topo), marcando 🟣 GRANDE ou 🔹 PEQUENA. Ela entra na `main`, mas o site e o APK só são publicados quando a
+  versão muda (`.github/workflows/site.yml` e `android.yml`).
+- **Lançar uma versão** = comando **`/lancar-versao`** (`.claude/skills/lancar-versao/SKILL.md`): escolhe o número,
+  fecha a seção do CHANGELOG, sobe a versão nos 4 lugares, confere e espera o OK do dono antes do push.
 - Marque cada mudança como:
   - 🟣 **GRANDE** (função nova, mudança de estrutura): sobe o número do **meio** (ex.: 1.6.0 → 1.7.0).
   - 🔹 **PEQUENA** (ajuste, correção, detalhe visual): sobe o **último** número (ex.: 1.6.0 → 1.6.1).
-- A versão fica em **4 lugares**. Atualize todos juntos:
+- A versão fica em **4 lugares** (só o `/lancar-versao` mexe neles). Atualize todos juntos:
   1. `package.json` → `"version"`
   2. `backend/package.json` → `"version"`
   3. `android/app/build.gradle` → `versionName` **e** `versionCode` (o `versionCode` sobe +1 a cada versão)
