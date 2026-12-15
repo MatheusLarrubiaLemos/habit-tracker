@@ -6,6 +6,13 @@
 >
 > Cada item das notas vem marcado como 🟣 GRANDE ou 🔹 PEQUENA.
 
+## Próxima versão — em andamento
+
+### 🛠 Só para quem mexe no código (o app não muda)
+- 🔹 **PEQUENA — Juntar mudanças e lançar de uma vez:** agora cada mudança entra na `main` sem subir a versão e fica anotada aqui. O site e o APK só são publicados quando a versão muda: o `site.yml` confere se a versão do `package.json` mudou, e o `android.yml` não substitui mais o APK de uma versão que já tem Release. Para lançar, use o comando **`/lancar-versao`** (novo, em `.claude/skills/lancar-versao/SKILL.md`), que fecha esta seção, sobe a versão nos 4 lugares e espera o seu OK. Rodar à mão em **Actions › Run workflow** continua publicando na hora.
+
+---
+
 ## v1.9.1 — 08/12/2026 · "Dia certo ao voltar pro app" (🔹 PEQUENA)
 
 ### 🐛 Correções
