@@ -4,7 +4,7 @@
 const MONTHS = ['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
 const WEEKDAYS = ['D','S','T','Q','Q','S','S'];
 const STORAGE_KEY = 'habitTrackerData_v1';
-const APP_VERSION = '1.9.1';
+const APP_VERSION = '1.10.0';
 const VIEWS = ['home', 'habits', 'routines', 'manage'];
 // 'routines' é o nome interno da tela Agenda (rotinas + compromissos); mantido para não perder a tela salva
 const VIEW_TITLES = { home: 'Início', habits: 'Hábitos', routines: 'Agenda', manage: 'Configurar' };
@@ -184,7 +184,7 @@ function toast(msg, action) {
   }
   el.classList.add('show');
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => el.classList.remove('show'), action ? 5000 : 2200);
+  toastTimer = setTimeout(() => el.classList.remove('show'), action ? (action.ms || 5000) : 2200);
 }
 
 // ============================================================
@@ -1053,6 +1053,7 @@ function bindEvents() {
     if (document.hidden) return;
     if (refreshToday()) render();   // voltou ao app num dia novo: mostra o dia certo
     scheduleSync(100);
+    checkForUpdate();               // confere se saiu versão nova do app (no máximo a cada 6 horas)
   });
   window.addEventListener('focus', () => { if (refreshToday()) render(); });
   setInterval(() => {
@@ -1085,6 +1086,7 @@ document.addEventListener('DOMContentLoaded', function init() {
   setSyncStatus(loggedIn() ? 'syncing' : 'local');
   setupSite();
   setupNativeApp();
+  checkForUpdate();
   requestAnimationFrame(state.view === 'habits' ? scrollToToday : state.view === 'routines' ? scrollWeekToToday : () => {});
   if (loggedIn()) syncNow();
 });
@@ -1120,4 +1122,65 @@ function setupNativeApp() {
     if (state.view !== 'home') return goHome();
     App.minimizeApp().catch(() => App.exitApp());
   });
+}
+
+// ============================================================
+// APP ANDROID: aviso de versão nova
+// O APK não se atualiza sozinho. Ao abrir (e ao voltar para o app), ele
+// pergunta ao GitHub qual é a última Release. Se for mais nova, mostra um
+// aviso com "Baixar" e um botão na tela Configurar, ao lado da versão.
+//  - Só lê o número da versão: nenhum dado do usuário sai do aparelho.
+//  - Sem internet (ou se o GitHub não responder), não faz nada.
+//  - O site não precisa disto: ele já pega a versão nova sozinho (sw.js).
+// ============================================================
+const RELEASES_API = 'https://api.github.com/repos/MatheusLarrubiaLemos/habit-tracker/releases/latest';
+const APK_URL = 'https://github.com/MatheusLarrubiaLemos/habit-tracker/releases/latest/download/HabitTracker.apk';
+const UPDATE_CHECK_EVERY = 6 * 60 * 60 * 1000;   // 6 horas
+let updateAvailable = null;   // { version, url } quando há versão nova
+let lastUpdateCheck = 0;
+let updateToastShown = '';
+
+/** "1.10.0" > "1.9.1"? (compara número por número) */
+function isNewerVersion(a, b) {
+  const pa = String(a).split('.').map(Number), pb = String(b).split('.').map(Number);
+  for (let i = 0; i < Math.max(pa.length, pb.length); i++) {
+    const x = pa[i] || 0, y = pb[i] || 0;
+    if (x !== y) return x > y;
+  }
+  return false;
+}
+
+async function checkForUpdate() {
+  if (!isNativeApp || !navigator.onLine) return;
+  if (Date.now() - lastUpdateCheck < UPDATE_CHECK_EVERY) return;
+  lastUpdateCheck = Date.now();
+  try {
+    // Tempo limite com Promise.race: o fetch nativo (CapacitorHttp) ignora o AbortController
+    const res = await Promise.race([
+      fetch(RELEASES_API, { headers: { Accept: 'application/vnd.github+json' } }),
+      new Promise((_, reject) => setTimeout(() => reject(new Error('timeout')), 8000))
+    ]);
+    if (!res.ok) return;
+    const rel = await res.json();
+    const version = String(rel.tag_name || '').replace(/^v/i, '');
+    if (!/^\d+(\.\d+)*$/.test(version) || !isNewerVersion(version, APP_VERSION)) return;
+    const asset = (rel.assets || []).find(a => a.name === 'HabitTracker.apk');
+    updateAvailable = { version, url: asset?.browser_download_url || APK_URL };
+    showUpdateNotice();
+  } catch { /* sem internet ou GitHub fora do ar: tenta de novo mais tarde */ }
+}
+
+function showUpdateNotice() {
+  if (!updateAvailable) return;
+  render();   // mostra o botão na tela Configurar
+  if (updateToastShown === updateAvailable.version) return;   // o aviso aparece uma vez por versão
+  updateToastShown = updateAvailable.version;
+  toast(`Nova versão ${updateAvailable.version} disponível`, { label: 'Baixar', run: downloadUpdate, ms: 12000 });
+}
+
+/** Abre o link do APK no navegador do celular (o Capacitor manda links de fora para o navegador). */
+function downloadUpdate() {
+  if (!updateAvailable) return;
+  toast('Baixando… depois abra o arquivo e toque em Instalar');
+  setTimeout(() => { location.href = updateAvailable.url; }, 300);
 }

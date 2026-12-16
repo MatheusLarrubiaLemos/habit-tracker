@@ -179,6 +179,15 @@ function renderManage() {
   document.querySelectorAll('[data-theme-opt]').forEach(b => b.classList.toggle('on', b.dataset.themeOpt === mode));
   $('manageAccount').textContent = loggedIn() ? `Conectado como ${sync.email}` : 'Salvo só neste aparelho';
   $('manageVersion').textContent = 'v' + APP_VERSION;
+  if (updateAvailable) {
+    // App Android com versão nova no GitHub: botão para baixar (ver checkForUpdate)
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'link-btn';
+    b.textContent = ` · Baixar v${updateAvailable.version}`;
+    b.onclick = downloadUpdate;
+    $('manageVersion').appendChild(b);
+  }
 }
 
 // ------------------------------------------------------------

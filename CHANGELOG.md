@@ -6,6 +6,25 @@
 >
 > Cada item das notas vem marcado como 🟣 GRANDE ou 🔹 PEQUENA.
 
+## v1.10.0 — 16/12/2026 · "Aviso de versão nova" (🟣 GRANDE)
+
+### ✨ Novidades
+- 🟣 **GRANDE — O app Android avisa quando sai versão nova:** ao abrir o app (e ao voltar para ele), ele pergunta ao GitHub qual é a última Release. Se for mais nova, aparece o aviso **"Nova versão X disponível"** com o botão **Baixar**, que abre o APK no navegador. Depois é só abrir o arquivo e tocar em **Instalar** (instala por cima, sem perder os dados).
+  - Também aparece em **Configurar › Versão**, como **Baixar vX.Y.Z**, enquanto não atualizar.
+  - Funciona com os dados só no celular: não precisa de conta nem do servidor do PC, só de internet. **Nenhum dado seu sai do aparelho**, o app só lê o número da versão.
+  - Sem internet, não aparece nada e o app funciona normal. Confere no máximo a cada 6 horas.
+  - Precisa do repositório **público** (o mesmo que o link direto do APK já exige).
+  - O site não precisa disso: ele já pega a versão nova sozinho.
+- ⚠️ Quem está na 1.9.1 ou anterior ainda precisa baixar a 1.10.0 à mão uma vez. Dela em diante, o aviso aparece.
+
+### 📖 README
+- 🔹 **PEQUENA — "Como instalar no Android":** explica o aviso de versão nova.
+
+### 📱 Android
+- 🔹 **PEQUENA — Versão do APK:** `1.10.0` (versionCode 12).
+
+---
+
 ## v1.9.1 — 08/12/2026 · "Dia certo ao voltar pro app" (🔹 PEQUENA)
 
 ### 🐛 Correções
