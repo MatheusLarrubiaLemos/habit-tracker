@@ -8,8 +8,29 @@
 
 ## Próxima versão — em andamento
 
+_Nada ainda._
+
+---
+
+## v1.10.0 — 16/12/2026 · "Aviso de versão nova" (🟣 GRANDE)
+
+### ✨ Novidades
+- 🟣 **GRANDE — O app Android avisa quando sai versão nova:** ao abrir o app (e ao voltar para ele), ele pergunta ao GitHub qual é a última Release. Se for mais nova, aparece o aviso **"Nova versão X disponível"** com o botão **Baixar**, que abre o APK no navegador. Depois é só abrir o arquivo e tocar em **Instalar** (instala por cima, sem perder os dados).
+  - Também aparece em **Configurar › Versão**, como **Baixar vX.Y.Z**, enquanto não atualizar.
+  - Funciona com os dados só no celular: não precisa de conta nem do servidor do PC, só de internet. **Nenhum dado seu sai do aparelho**, o app só lê o número da versão.
+  - Sem internet, não aparece nada e o app funciona normal. Confere no máximo a cada 6 horas.
+  - Precisa do repositório **público** (o mesmo que o link direto do APK já exige).
+  - O site não precisa disso: ele já pega a versão nova sozinho.
+- ⚠️ Quem está na 1.9.1 ou anterior ainda precisa baixar a 1.10.0 à mão uma vez. Dela em diante, o aviso aparece.
+
+### 📖 README
+- 🔹 **PEQUENA — "Como instalar no Android":** explica o aviso de versão nova.
+
 ### 🛠 Só para quem mexe no código (o app não muda)
 - 🔹 **PEQUENA — Juntar mudanças e lançar de uma vez:** agora cada mudança entra na `main` sem subir a versão e fica anotada aqui. O site e o APK só são publicados quando a versão muda: o `site.yml` confere se a versão do `package.json` mudou, e o `android.yml` não substitui mais o APK de uma versão que já tem Release. Para lançar, use o comando **`/lancar-versao`** (novo, em `.claude/skills/lancar-versao/SKILL.md`), que fecha esta seção, sobe a versão nos 4 lugares e espera o seu OK. Rodar à mão em **Actions › Run workflow** continua publicando na hora.
+
+### 📱 Android
+- 🔹 **PEQUENA — Versão do APK:** `1.10.0` (versionCode 12).
 
 ---
 

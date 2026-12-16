@@ -28,6 +28,8 @@ O link é sempre da versão mais nova. Ela é publicada sozinha a cada mudança 
 
 As versões novas instalam **por cima** da antiga, sem perder os dados.
 
+**Atualizar:** o APK não se atualiza sozinho, mas **avisa**. Quando sai versão nova, ao abrir o app (com internet) aparece **"Nova versão disponível › Baixar"**; o botão também fica em **Configurar › Versão**. Toque em **Baixar**, abra o arquivo e toque em **Instalar**. Só funciona com o repositório público.
+
 **Backup no app:** **⋮ › Exportar backup** salva em **Documentos › HabitTracker** e oferece **Enviar** (Drive, WhatsApp…). Para restaurar, **⋮ › Importar backup**.
 
 **Sincronizar com o servidor do PC (opcional):** o PC e o celular precisam estar no **mesmo Wi-Fi** (para usar fora de casa, veja abaixo). No app, abra **⋮ › Conta e servidor**, digite o endereço "No celular" e crie a conta ou entre.
