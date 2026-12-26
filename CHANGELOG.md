@@ -8,7 +8,8 @@
 
 ## Próxima versão — em andamento
 
-_Nada ainda._
+### 🛠 Só para quem mexe no código (o app não muda)
+- 🔹 **PEQUENA — Trava contra golpe em issue:** o Claude só lê do GitHub o que o dono escreveu e pede o seu sim antes de mandar para a `main`. O robô que gera o APK não roda código enviado por estranhos e não deixa a chave guardada na máquina.
 
 ---
 
