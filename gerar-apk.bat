@@ -35,5 +35,6 @@ copy /y "android\app\build\outputs\apk\debug\app-debug.apk" "%USERPROFILE%\Deskt
 echo.
 echo  Pronto! O arquivo HabitTracker.apk esta na sua Area de Trabalho.
 echo  Mande para o celular (cabo USB, Google Drive, WhatsApp...) e instale.
+echo  Este APK usa a chave de teste deste PC: nao instala por cima do app baixado do GitHub.
 echo.
 pause

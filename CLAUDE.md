@@ -33,6 +33,7 @@ Leia o `README.md` e o `CHANGELOG.md` antes de mexer no projeto.
 ## App Android (Capacitor) e site
 - appId: `com.matheuslemos.habittracker` (Android). Não trocar: no aparelho, vira outro app.
 - Depois de mudar algo em `www/`, rode `npx cap sync android` para copiar para `android/`.
+- **Chave do APK:** fica só com o dono e nos Secrets `CHAVE_APK` e `SENHA_CHAVE_APK`; quem assina é o trabalho `publicar` do `android.yml`. Nunca pôr chave no repositório nem trocar a atual: trocar obriga a desinstalar o app e perder os dados do celular.
 - O ícone sai de `assets/icone.svg`. Os PNGs nativos são gerados com `npx @capacitor/assets generate` (veja o README).
 - **Não há app nativo de iPhone.** No iPhone (e em qualquer aparelho) usa-se o **site**: a pasta `www/` publicada, com os dados salvos no navegador.
 
