@@ -22,10 +22,14 @@ permissions:
 
 jobs:
   apk:
+    # pull request vindo de cópia (fork) de estranho não roda aqui
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false   # a chave não fica guardada na máquina durante o npm e o gradle
 
       - uses: actions/setup-node@v4
         with:

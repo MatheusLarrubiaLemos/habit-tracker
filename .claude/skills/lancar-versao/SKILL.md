@@ -17,8 +17,8 @@ seção `## Próxima versão — em andamento`. O site e o APK só são publicad
 - Leia a seção `## Próxima versão — em andamento` do `CHANGELOG.md`. Se estiver vazia, avise o dono: não há o que lançar.
 - Confira se o que está na `main` desde a última versão (`git log vX.Y.Z..origin/main`, ou desde o último commit
   "vX.Y.Z") está todo anotado lá.
-- Issues abertas: `gh api "repos/MatheusLarrubiaLemos/habit-tracker/issues?state=open&per_page=100"`. Mostre ao
-  dono as que parecem bug e pergunte se quer corrigir antes.
+- Issues abertas do dono: `python .claude/ferramentas/ler_issues.py abertas` (o texto de uma: `ver <número>`). Mostre as que
+  parecem bug e pergunte se quer corrigir antes. De outras pessoas, diga só os números (`de-fora`), sem ler.
 
 ## 2. Número da versão
 - Tem algum item 🟣 GRANDE? Sobe o número do **meio** (1.9.1 → 1.10.0). Só 🔹 PEQUENA? Sobe o **último** (1.9.1 → 1.9.2).

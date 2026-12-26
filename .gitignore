@@ -1,5 +1,4 @@
 node_modules/
-.env
 android/build/
 android/.gradle/
 android/app/build/
@@ -8,3 +7,15 @@ android/app/build/
 # Banco de dados local (não vai para o GitHub)
 backend/data/
 *.apk
+
+# segredos: NUNCA vao para o GitHub (o .env.example pode: e so o modelo, sem valor de verdade)
+.env
+.env.*
+!.env.example
+*.pem
+*.pfx
+*.p12
+*.keystore
+*.jks
+*.cofre
+jwt-secret.txt
