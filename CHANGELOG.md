@@ -8,6 +8,12 @@
 
 ## Próxima versão — em andamento
 
+### 📱 Android
+- 🟣 **GRANDE — ⚠️ Chave nova do app: desta vez é preciso reinstalar.** A chave antiga estava pública no repositório, e com ela alguém poderia fazer um app falso que instalasse por cima do verdadeiro. A nova fica guardada só com o dono e nos Secrets do GitHub.
+  - **Antes de desinstalar:** no app antigo, **⋮ › Exportar backup** e envie o arquivo para o Drive ou WhatsApp. Desinstalar apaga os dados do celular.
+  - Depois: desinstale, instale esta versão e toque em **⋮ › Importar backup**. As próximas voltam a instalar por cima.
+  - Quem usa pelo site não precisa fazer nada.
+
 ### 🛠 Só para quem mexe no código (o app não muda)
 - 🔹 **PEQUENA — Segredos protegidos:** o Claude não abre o `.env` nem o segredo de login, nem pelo terminal, e o Git ignora esses arquivos.
 - 🔹 **PEQUENA — Trava contra golpe em issue:** o Claude só lê do GitHub o que o dono escreveu e pede o seu sim antes de mandar para a `main`, também quando o comando diz o repositório antes (`gh -R dono/repo ...`). O robô que gera o APK não roda código enviado por estranhos e não deixa a chave guardada na máquina.

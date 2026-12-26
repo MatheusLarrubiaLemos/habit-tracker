@@ -24,9 +24,11 @@ O app funciona **sozinho, sem PC e sem conta**: os dados ficam salvos no celular
 
 O link é sempre da versão mais nova. Ela é publicada sozinha a cada mudança na `main`; para publicar na hora: **Actions › Android (APK) › Run workflow**.
 
-**Jeito 2: gerar no PC.** Dê dois cliques em **`gerar-apk.bat`**. Ele cria `HabitTracker.apk` na Área de Trabalho (precisa do Android Studio instalado).
+**Jeito 2: gerar no PC.** Dê dois cliques em **`gerar-apk.bat`**. Ele cria `HabitTracker.apk` na Área de Trabalho (precisa do Android Studio instalado). Esse APK sai com a chave de teste do seu PC: **não instala por cima** do app baixado do GitHub.
 
 As versões novas instalam **por cima** da antiga, sem perder os dados.
+
+> ⚠️ **Vindo da 1.10.0 ou mais antiga (só uma vez):** o app trocou de chave, então o Android não deixa instalar por cima. **Antes de desinstalar**, no app antigo toque em **⋮ › Exportar backup** e envie o arquivo para o Drive ou WhatsApp. Confira se ele chegou, desinstale, instale a versão nova e toque em **⋮ › Importar backup**. Se usa o servidor do PC, entre na conta de novo.
 
 **Atualizar:** o APK não se atualiza sozinho, mas **avisa**. Quando sai versão nova, ao abrir o app (com internet) aparece **"Nova versão disponível › Baixar"**; o botão também fica em **Configurar › Versão**. Toque em **Baixar**, abra o arquivo e toque em **Instalar**. Só funciona com o repositório público.
 
